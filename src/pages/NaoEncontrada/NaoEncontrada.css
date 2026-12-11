@@ -1,0 +1,26 @@
+.pagina-nao-encontrada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 16px;
+    text-align: center;
+}
+
+.pagina-nao-encontrada h1 {
+    font-size: 80px;
+    color: var(--rosa);
+}
+
+.pagina-nao-encontrada p {
+    font-size: 20px;
+    color: var(--texto-suave);
+}
+
+.botao-voltar-home {
+    padding: 12px 24px;
+    background: var(--rosa);
+    color: var(--texto);
+    border-radius: 10px;
+}

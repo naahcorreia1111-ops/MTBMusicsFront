@@ -1,0 +1,477 @@
+.barra-topo-albuns {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.form-entrar-codigo {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    max-width: 460px;
+}
+
+.form-entrar-codigo input {
+    flex: 1;
+    padding: 12px 16px;
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 10px;
+    color: var(--texto);
+}
+
+.form-entrar-codigo button {
+    padding: 12px 18px;
+    background: var(--campo-elevado);
+    border: 1px solid var(--lima);
+    color: var(--lima);
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.botao-criar-album {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: var(--rosa);
+    color: var(--texto);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.grade-albuns {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.card-album-compartilhado {
+    text-align: left;
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 16px;
+    padding: 22px;
+    color: var(--texto);
+    transition: border-color 0.2s;
+}
+
+.card-album-compartilhado:hover {
+    border-color: var(--rosa);
+}
+
+.topo-card-album {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.codigo-convite {
+    padding: 4px 10px;
+    background: rgba(204, 255, 0, 0.12);
+    border: 1px solid var(--lima);
+    color: var(--lima);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.membros-contagem {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.card-album-compartilhado h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.card-album-compartilhado p {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin-bottom: 16px;
+}
+
+.rodape-card-album {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--texto-suave);
+    padding-top: 12px;
+    border-top: 1px solid #242039;
+}
+
+.texto-vazio-album {
+    color: var(--texto-suave);
+    grid-column: 1 / -1;
+}
+
+.botao-voltar-albuns {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 10px;
+    color: var(--texto);
+    margin-bottom: 22px;
+}
+
+.cabecalho-album-aberto {
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.badge-codigo-grande {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(204, 255, 0, 0.1);
+    border: 1px solid var(--lima);
+    border-radius: 10px;
+    color: var(--lima);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.cabecalho-album-aberto h2 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.cabecalho-album-aberto p {
+    color: var(--texto-suave);
+    margin-bottom: 14px;
+}
+
+.lista-membros-album {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.tag-membro {
+    padding: 4px 10px;
+    background: var(--campo-elevado);
+    border: 1px solid #2d2846;
+    border-radius: 999px;
+    color: var(--texto);
+}
+
+.form-adicionar-musica-album {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.form-adicionar-musica-album select {
+    flex: 1;
+    padding: 13px 16px;
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 10px;
+    color: var(--texto);
+}
+
+.form-adicionar-musica-album button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 20px;
+    background: var(--rosa);
+    color: var(--texto);
+    border-radius: 10px;
+}
+
+.lista-musicas-album {
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 16px;
+    padding: 16px 22px;
+}
+
+.item-musica-album {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #242039;
+}
+
+.item-musica-album:last-child {
+    border-bottom: none;
+}
+
+.item-musica-album img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.info-musica-album {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.info-musica-album a {
+    color: var(--texto);
+}
+
+.info-musica-album span {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.ouvintes-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.pill-total-grupo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: rgba(255, 42, 133, 0.14);
+    border: 1px solid var(--rosa);
+    border-radius: 999px;
+    color: var(--rosa);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pill-ouvinte {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: var(--campo-elevado);
+    border: 1px solid #2d2846;
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.pill-ouvinte.top {
+    border-color: var(--lima);
+    color: var(--lima);
+    background: rgba(204, 255, 0, 0.08);
+    font-weight: 600;
+}
+
+.painel-grupo-album {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.bloco-ranking-grupo {
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.bloco-ranking-grupo h3 {
+    font-size: 17px;
+    border-left: 5px solid var(--lima);
+    padding-left: 12px;
+    margin-bottom: 16px;
+}
+
+.lista-top-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-top-grupo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--campo-elevado);
+    border: 1px solid #242039;
+    border-radius: 10px;
+    color: var(--texto);
+}
+
+.pos-grupo {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--rosa);
+    min-width: 28px;
+}
+
+.item-top-grupo div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.item-top-grupo small {
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+@media (max-width: 850px) {
+    .painel-grupo-album {
+        grid-template-columns: 1fr;
+    }
+}
+
+.acoes-musica-album {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-ouvir-album,
+.btn-remover-album {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--campo-elevado);
+    border: 1px solid #2d2846;
+    color: var(--rosa);
+}
+
+.card-pagodai {
+  border-color: #FF2A85;
+  background: linear-gradient(145deg, rgba(255, 42, 133, 0.14), #13111C);
+}
+
+.chat-jamm-box {
+  margin-top: 26px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #13111C;
+  border: 1px solid #2A2540;
+}
+
+.chat-jamm-box h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: #CCFF00;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-jamm-mensagens {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-right: 4px;
+}
+
+.chat-jamm-msg {
+  background: #0B0A10;
+  border: 1px solid #242038;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.chat-jamm-topo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.chat-jamm-topo strong {
+  color: #FF2A85;
+}
+
+.chat-jamm-topo span {
+  color: #8B85A3;
+}
+
+.chat-jamm-msg p {
+  margin: 0;
+  font-size: 14px;
+  color: #FFFFFF;
+}
+
+.chat-jamm-form {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-jamm-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #2E2945;
+  background: #0B0A10;
+  color: #FFFFFF;
+}
+
+.chat-jamm-form button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #FF2A85;
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-album-compartilhado {
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-album-compartilhado:hover {
+  transform: translateY(-4px);
+  border-color: #FF2A85;
+  box-shadow: 0 10px 28px rgba(255, 42, 133, 0.32);
+}
+
+.tag-membro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatar-membro-jamm {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #FF2A85;
+  flex-shrink: 0;
+}
+
+.avatar-membro-jamm.grande {
+  width: 34px;
+  height: 34px;
+}
+
+.chat-jamm-autor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -1,0 +1,147 @@
+.secao-usuarios {
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 12px;
+    padding: 35px;
+    margin-bottom: 24px;
+}
+
+.secao-usuarios h2 {
+    font-size: 24px;
+    border-left: 8px solid var(--rosa);
+    padding-left: 16px;
+    margin-bottom: 28px;
+}
+
+.formulario-usuario {
+    display: flex;
+    gap: 40px;
+}
+
+.coluna-formulario {
+    flex: 1;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--campo-elevado);
+    color: var(--texto);
+    border: 1px solid #2a2540;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.botoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.botao-limpar {
+    padding: 10px 20px;
+    border: 2px solid var(--rosa);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--texto);
+}
+
+.botao-salvar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: var(--rosa);
+    color: var(--texto);
+    border-radius: 10px;
+}
+
+.filtros-usuarios {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.pesquisa-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    padding: 14px 18px;
+    background: var(--campo-elevado);
+    border: 1px solid #2a2540;
+    border-radius: 10px;
+}
+
+.pesquisa-usuario input {
+    width: 100%;
+    background: transparent;
+    color: var(--texto);
+}
+
+.filtro-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro-usuario select {
+    width: 160px;
+    padding: 14px;
+    background: var(--campo-elevado);
+    color: var(--texto);
+    border: 1px solid #2a2540;
+    border-radius: 10px;
+}
+
+.tabela-usuarios {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-usuarios table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.tabela-usuarios th {
+    padding: 12px;
+    background: var(--campo-elevado);
+    color: var(--lima);
+}
+
+.tabela-usuarios td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #242039;
+}
+
+.status-ativo {
+    color: #00e65c;
+}
+
+.status-inativo {
+    color: #ff4d6d;
+}
+
+@media (max-width: 768px) {
+    .formulario-usuario,
+    .filtros-usuarios {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtro-usuario select {
+        width: 100%;
+    }
+}

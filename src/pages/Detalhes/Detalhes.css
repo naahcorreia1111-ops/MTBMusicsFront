@@ -1,0 +1,439 @@
+.botao-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 10px;
+    color: var(--texto);
+}
+
+.grade-detalhes {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.coluna-esquerda-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-player-vinil,
+.card-ficha-tecnica,
+.card-letra {
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.card-player-vinil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.abas-player {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    background: var(--campo-elevado);
+    border: 1px solid #242039;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.abas-player button {
+    padding: 6px 14px;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.abas-player button.ativo {
+    background: var(--rosa);
+    color: var(--texto);
+}
+
+.video-oculto {
+    display: none;
+}
+
+.yt-oculto {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 240px;
+    height: 135px;
+    pointer-events: none;
+}
+
+.video-clipe-detalhe {
+    width: 100%;
+    height: 240px;
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    background: #000;
+}
+
+/* DISCO DE VINIL */
+
+.palco-vinil {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    margin: 6px auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.disco-vinil {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1d1b27 32%, #08070c 34%, #16141f 48%, #07060b 65%, #191722 80%, #050508 100%);
+    border: 2px solid #29243d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.disco-vinil.girando {
+    animation: girarVinil 6s linear infinite;
+}
+
+@keyframes girarVinil {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.selo-vinil {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--lima);
+}
+
+.braco-vinil {
+    position: absolute;
+    top: -6px;
+    right: 6px;
+    width: 8px;
+    height: 92px;
+    background: linear-gradient(180deg, #9892ad, #534d68);
+    border-radius: 999px;
+    transform-origin: top center;
+    transform: rotate(6deg);
+    transition: transform 0.3s;
+}
+
+.braco-vinil.ativo {
+    transform: rotate(24deg);
+}
+
+.braco-vinil::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: -3px;
+    width: 14px;
+    height: 18px;
+    background: var(--rosa);
+    border-radius: 4px;
+}
+
+.subtitulo-faixa {
+    color: var(--lima);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.card-player-vinil h1 {
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+.artista-player {
+    color: var(--texto-suave);
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.barra-progresso-area {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.slider-progresso,
+.slider-volume {
+    width: 100%;
+    accent-color: var(--rosa);
+    cursor: pointer;
+}
+
+.slider-volume {
+    accent-color: var(--lima);
+}
+
+.tempos-progresso {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 4px;
+}
+
+.controles-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.botao-icone-player {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--campo-elevado);
+    border: 1px solid #2d2846;
+    color: var(--texto);
+}
+
+.botao-icone-player.curtido {
+    border-color: var(--rosa);
+    color: var(--rosa);
+}
+
+.botao-tocar-vinil {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background: var(--rosa);
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.botao-tocar-vinil:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.controle-volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 240px;
+    padding: 8px 14px;
+    background: var(--campo-elevado);
+    border: 1px solid #242039;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+/* FICHA TÉCNICA */
+
+.card-ficha-tecnica h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.grade-ficha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.grade-ficha span {
+    display: block;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-bottom: 4px;
+}
+
+.grade-ficha strong {
+    font-size: 15px;
+}
+
+.ficha-generos > span {
+    display: block;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+}
+
+.badges-generos-ficha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.badge-genero-ficha {
+    padding: 6px 14px;
+    background: rgba(204, 255, 0, 0.08);
+    border: 1px solid var(--lima);
+    color: var(--lima);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* LETRA DA MÚSICA */
+
+.cabecalho-letra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #242039;
+}
+
+.cabecalho-letra > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cabecalho-letra i {
+    color: var(--rosa);
+}
+
+.cabecalho-letra span {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.conteudo-letra {
+    max-height: 620px;
+    overflow-y: auto;
+    line-height: 1.75;
+    color: var(--texto);
+}
+
+.conteudo-letra p {
+    white-space: pre-line;
+}
+
+.sem-letra {
+    color: var(--texto-suave);
+}
+
+/* COMENTÁRIOS */
+
+.card-comentarios {
+    margin-top: 24px;
+    background: var(--campo);
+    border: 1px solid #242039;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.card-comentarios h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.form-comentario {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.form-comentario input {
+    flex: 1;
+    padding: 13px 16px;
+    background: var(--campo-elevado);
+    border: 1px solid #2a2540;
+    border-radius: 10px;
+    color: var(--texto);
+}
+
+.form-comentario button {
+    padding: 13px 22px;
+    background: var(--rosa);
+    color: var(--texto);
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.lista-comentarios {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sem-comentarios {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.item-comentario {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--campo-elevado);
+    border: 1px solid #242039;
+    border-radius: 12px;
+}
+
+.item-comentario strong {
+    color: var(--lima);
+    margin-right: 10px;
+}
+
+.item-comentario small {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.item-comentario p {
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.btn-excluir-comentario {
+    color: var(--texto-suave);
+    padding: 6px;
+}
+
+.btn-excluir-comentario:hover {
+    color: #ff4d6d;
+}
+
+@media (max-width: 980px) {
+    .grade-detalhes {
+        grid-template-columns: 1fr;
+    }
+}
+
+.conteudo-letra .estrofe-letra {
+    margin: 0 0 20px 0;
+    line-height: 1.8;
+    white-space: pre-line;
+    font-size: 15px;
+}
+
+.conteudo-letra .estrofe-letra:last-child {
+    margin-bottom: 0;
+}

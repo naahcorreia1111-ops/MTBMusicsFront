@@ -1,0 +1,110 @@
+.modal-playlist-box {
+    max-width: 460px;
+}
+
+.cabecalho-modal-playlist {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.cabecalho-modal-playlist h2 {
+    margin-bottom: 4px;
+}
+
+.subtitulo-modal-playlist {
+    color: var(--lima);
+    font-size: 14px;
+}
+
+.fechar-modal {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--campo-elevado);
+    color: var(--texto-suave);
+    font-size: 16px;
+}
+
+.fechar-modal:hover {
+    color: var(--rosa);
+}
+
+.lista-escolher-playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 18px;
+}
+
+.texto-sem-playlist {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.opcao-playlist {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--campo-elevado);
+    border: 1px solid #2a2540;
+    border-radius: 10px;
+    color: var(--texto);
+    text-align: left;
+}
+
+.opcao-playlist div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.opcao-playlist span {
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.opcao-playlist i {
+    font-size: 18px;
+    color: var(--texto-suave);
+}
+
+.opcao-playlist.selecionada {
+    border-color: var(--lima);
+}
+
+.opcao-playlist.selecionada i {
+    color: var(--lima);
+}
+
+.form-criar-playlist-rapido {
+    display: flex;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid #242039;
+}
+
+.form-criar-playlist-rapido input {
+    flex: 1;
+    padding: 11px 14px;
+    background: var(--campo-elevado);
+    border: 1px solid #2a2540;
+    border-radius: 8px;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.form-criar-playlist-rapido button {
+    padding: 11px 14px;
+    background: var(--rosa);
+    color: var(--texto);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}

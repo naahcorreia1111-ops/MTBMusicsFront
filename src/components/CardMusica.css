@@ -1,0 +1,41 @@
+.musica-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #242039;
+}
+
+.acao-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.acao-card:hover {
+    background: var(--campo-elevado);
+    color: var(--texto);
+}
+
+.acao-card.curtida {
+    color: var(--rosa);
+}
+
+.capa-animada-canvas {
+    animation: canvasZoom 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes canvasZoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
