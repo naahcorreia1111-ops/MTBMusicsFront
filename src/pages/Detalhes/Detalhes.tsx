@@ -4,6 +4,7 @@ import MenuLateral from "../../components/MenuLateral";
 import MenuUsuario from "../../components/MenuUsuario";
 import ModalPlaylist from "../../components/ModalPlaylist";
 import { buscarMusicaId, registrarReproducao } from "../../api/musicas";
+import { buscarLetraExterna } from "../../api/letras";
 import {
     cadastrarComentario,
     excluirComentario,
@@ -84,6 +85,8 @@ function Detalhes() {
     const [modoClipe, setModoClipe] = useState(false);
     const [modalPlaylist, setModalPlaylist] = useState(false);
     const [usandoFallback30s, setUsandoFallback30s] = useState(false);
+    const [letraApi, setLetraApi] = useState<string | null>(null);
+    const [carregandoLetra, setCarregandoLetra] = useState(false);
 
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const ytContainerRef = useRef<HTMLDivElement | null>(null);
@@ -109,6 +112,8 @@ function Detalhes() {
             setTempoAtual(0);
             setModoClipe(false);
             setUsandoFallback30s(false);
+            setLetraApi(null);
+            setCarregandoLetra(false);
             contouPlayRef.current = false;
 
             try {
@@ -130,6 +135,32 @@ function Detalhes() {
             carregarMusica();
         }
     }, [id]);
+
+    useEffect(() => {
+        let cancelado = false;
+
+        async function carregarLetra() {
+            if (!musica) return;
+            if (musica.letra && musica.letra.trim().length > 0) {
+                setLetraApi(null);
+                setCarregandoLetra(false);
+                return;
+            }
+
+            setCarregandoLetra(true);
+            const encontrada = await buscarLetraExterna(musica.titulo, musica.artista);
+            if (!cancelado) {
+                setLetraApi(encontrada);
+                setCarregandoLetra(false);
+            }
+        }
+
+        carregarLetra();
+
+        return () => {
+            cancelado = true;
+        };
+    }, [musica?.idMusica]);
 
     const midia = musica ? obterMidiaMusica(musica.titulo) : undefined;
     const capa = musica?.capaUrl || midia?.capaUrl || capaRetro;
@@ -397,11 +428,12 @@ function Detalhes() {
         }
     }
 
-    const linhasLetra = musica?.letra
-        ? musica.letra.split("\n").filter((l) => l.trim().length > 0).length
+    const letraExibida = musica?.letra?.trim() ? musica.letra : letraApi;
+    const linhasLetra = letraExibida
+        ? letraExibida.split("\n").filter((l) => l.trim().length > 0).length
         : 0;
-    const estrofesLetra = musica?.letra
-        ? musica.letra
+    const estrofesLetra = letraExibida
+        ? letraExibida
               .split(/\n{2,}/)
               .map((e) => e.trim())
               .filter(Boolean)
@@ -637,9 +669,13 @@ function Detalhes() {
                                                 {estrofe}
                                             </p>
                                         ))
+                                    ) : carregandoLetra ? (
+                                        <p className="sem-letra">
+                                            Buscando letra na API...
+                                        </p>
                                     ) : (
                                         <p className="sem-letra">
-                                            Letra ainda não cadastrada para esta faixa.
+                                            Letra não encontrada na API para esta faixa.
                                         </p>
                                     )}
                                 </div>
